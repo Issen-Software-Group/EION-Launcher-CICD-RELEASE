@@ -9,9 +9,12 @@
 # Installer names produced by EION-STUDIOS-PLUGIN-LAUNCHER:
 #   EION-Studios-Launcher-<version>-Windows-<Universal|x64|arm64>-Installer.exe
 #   EION-Studios-Launcher-<version>-macOS-Universal.dmg | .pkg
-#   eion-launcher_<version>_amd64.deb
-#   eion-launcher-<version>-1.x86_64.rpm
+#   eion-studios-launcher_<version>_amd64.deb
+#   eion-studios-launcher-<version>-1.x86_64.rpm
 #   EION-Studios-Launcher-<version>-x86_64.AppImage
+# and the manifest's "extras" (not installers):
+#   EION-Studios-Launcher-<version>-x86_64.AppImage.zsync
+#   EION-Studios-Launcher-<version>-x86_64.flatpak
 set -euo pipefail
 
 source "$(dirname "${BASH_SOURCE[0]}")/product.env"
@@ -20,7 +23,7 @@ DIR="${1:?folder to verify}"
 ADDING="${2:-}"
 
 VER='[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?'
-ALLOWED="^${FILE_PREFIX}-${VER}-Windows-(Universal|x64|arm64)-Installer\.exe$|^${FILE_PREFIX}-${VER}-macOS-Universal\.(dmg|pkg)$|^${LINUX_PKG}_${VER}_amd64\.deb$|^${LINUX_PKG}-${VER}-1\.x86_64\.rpm$|^${FILE_PREFIX}-${VER}-x86_64\.AppImage$|^release-manifest\.json$"
+ALLOWED="^${FILE_PREFIX}-${VER}-Windows-(Universal|x64|arm64)-Installer\.exe$|^${FILE_PREFIX}-${VER}-macOS-Universal\.(dmg|pkg)$|^${LINUX_PKG}_${VER}_amd64\.deb$|^${LINUX_PKG}-${VER}-1\.x86_64\.rpm$|^${FILE_PREFIX}-${VER}-x86_64\.AppImage$|^${FILE_PREFIX}-${VER}-x86_64\.AppImage\.zsync$|^${FILE_PREFIX}-${VER}-x86_64\.flatpak$|^release-manifest\.json$"
 
 FAILED=0
 COUNT=0
@@ -48,7 +51,8 @@ if [ "${FAILED}" -ne 0 ]; then
     echo "  ${FILE_PREFIX}-<version>-macOS-Universal.dmg / .pkg" >&2
     echo "  ${LINUX_PKG}_<version>_amd64.deb" >&2
     echo "  ${LINUX_PKG}-<version>-1.x86_64.rpm" >&2
-    echo "  ${FILE_PREFIX}-<version>-x86_64.AppImage" >&2
+    echo "  ${FILE_PREFIX}-<version>-x86_64.AppImage (+ .AppImage.zsync)" >&2
+    echo "  ${FILE_PREFIX}-<version>-x86_64.flatpak" >&2
     exit 1
 fi
 

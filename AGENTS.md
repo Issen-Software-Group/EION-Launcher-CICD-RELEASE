@@ -48,9 +48,14 @@ then uploaded by hand.
    | Windows, x64 + ARM64 | `EION-Studios-Launcher-<version>-Windows-Universal-Installer.exe` |
    | macOS, Universal 2 (DMG) | `EION-Studios-Launcher-<version>-macOS-Universal.dmg` |
    | macOS, Universal 2 (PKG) | `EION-Studios-Launcher-<version>-macOS-Universal.pkg` |
-   | Linux x86-64, Debian / Ubuntu | `eion-launcher_<version>_amd64.deb` |
-   | Linux x86-64, Fedora / openSUSE / RHEL | `eion-launcher-<version>-1.x86_64.rpm` |
+   | Linux x86-64, Debian / Ubuntu | `eion-studios-launcher_<version>_amd64.deb` |
+   | Linux x86-64, Fedora / openSUSE / RHEL | `eion-studios-launcher-<version>-1.x86_64.rpm` |
    | Linux x86-64, any distribution | `EION-Studios-Launcher-<version>-x86_64.AppImage` |
+   | Linux x86-64, Flatpak bundle (extra) | `EION-Studios-Launcher-<version>-x86_64.flatpak` |
+   | AppImage delta updates (extra) | `EION-Studios-Launcher-<version>-x86_64.AppImage.zsync` |
+
+   The two extras are listed in the manifest's `extras`, never in `artifacts`
+   (every Launcher parses an artifact's `kind` strictly).
 
 2. **Every release has `release-manifest.json` next to the installers**,
    generated in `EION-STUDIOS-PLUGIN-LAUNCHER` with
