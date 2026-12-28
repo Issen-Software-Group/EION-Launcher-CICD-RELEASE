@@ -80,7 +80,7 @@ then uploaded by hand.
    source scripts/product.env
    ./scripts/verify_public_payload.sh <folder-with-new-installer-and-manifest> --adding
    gh release upload <tag> <new installer> <folder>/release-manifest.json --clobber
-   python3 scripts/verify_release_manifest.py --github <tag> --repo AA-EION/EION-Launcher-CICD-RELEASE --product "$PRODUCT_ID"
+   python3 scripts/verify_release_manifest.py --github <tag> --repo Issen-Software-Group/EION-Launcher-CICD-RELEASE --product "$PRODUCT_ID"
    ```
 
 ## Who reads `release-manifest.json`
@@ -88,7 +88,7 @@ then uploaded by hand.
 - **The plug-in store** (`plugins.eionstudios.com`) reads the platforms and
   each installer's size and SHA-256 from it. Configure the Launcher product in
   the store with **GitHub release repository** =
-  `AA-EION/EION-Launcher-CICD-RELEASE`, **Downloads require a license** =
+  `Issen-Software-Group/EION-Launcher-CICD-RELEASE`, **Downloads require a license** =
   `false`, and **Show in the Launcher** = `false`.
 
 `.github/workflows/release-manifest.yml` re-checks every release when it is

@@ -5,7 +5,7 @@
 **Desktop manager for installing, updating, and uninstalling EION Studios audio plug-ins.**<br>
 Native apps for Windows, macOS, and Linux.
 
-[![Latest Release](https://img.shields.io/github/v/release/AA-EION/EION-Launcher-CICD-RELEASE?label=Latest%20Release&color=0f172a)](../../releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/Issen-Software-Group/EION-Launcher-CICD-RELEASE?label=Latest%20Release&color=0f172a)](../../releases/latest)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%2010%2F11%20%7C%20macOS%2013%2B%20%7C%20Linux-16a34a)](#installers)
 [![License](https://img.shields.io/badge/License-Proprietary-64748b)](https://eionstudios.com)
 
